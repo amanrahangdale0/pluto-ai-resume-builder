@@ -1,3 +1,5 @@
+import { createClientOnlyFn } from "@tanstack/react-start";
+
 /**
  * Text extraction for PDF + DOCX files.
  * Libraries are imported dynamically so they never load during SSR.
@@ -5,7 +7,6 @@
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 export const ACCEPTED_TYPES = [".pdf", ".doc", ".docx"];
-const PDFJS_VERSION = "3.11.174";
 
 /** @returns {"pdf"|"docx"|"doc"|"unknown"} */
 export function getFileKind(file) {
@@ -16,27 +17,34 @@ export function getFileKind(file) {
   return "unknown";
 }
 
-async function extractFromPdf(file) {
-  const pdfjs = await import("pdfjs-dist/build/pdf");
-  pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+const extractFromPdf = createClientOnlyFn(async (file) => {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist/build/pdf.mjs"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
 
   const buffer = await file.arrayBuffer();
-  const doc = await pdfjs.getDocument({ data: buffer }).promise;
-  let text = "";
-  for (let i = 1; i <= doc.numPages; i++) {
-    const page = await doc.getPage(i);
-    const content = await page.getTextContent();
-    text += content.items.map((it) => ("str" in it ? it.str : "")).join(" ") + "\n";
+  const doc = await pdfjs.getDocument({ data: buffer, isEvalSupported: false }).promise;
+  try {
+    const lines = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      lines.push(content.items.map((item) => ("str" in item ? item.str : "")).join(" "));
+    }
+    return lines.join("\n").trim();
+  } finally {
+    await doc.destroy();
   }
-  return text.trim();
-}
+});
 
-async function extractFromDocx(file) {
+const extractFromDocx = createClientOnlyFn(async (file) => {
   const mammoth = await import("mammoth");
   const buffer = await file.arrayBuffer();
   const result = await mammoth.extractRawText({ arrayBuffer: buffer });
   return (result?.value || "").trim();
-}
+});
 
 /**
  * Extract plain text from an uploaded resume file.
