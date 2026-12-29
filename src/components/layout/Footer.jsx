@@ -19,7 +19,7 @@ export default function Footer() {
           <p className="flex items-center justify-center gap-1 text-[var(--clr-muted)]">
             Made with <span className="text-red-500 animate-pulse">♥</span> by 
             <a 
-              href="http://www.linkedin.com/in/aman-rahangdale-58114929b" 
+              href="https://www.linkedin.com/in/amanrahangdale0/"
               target="_blank" 
               rel="noopener noreferrer"
               className="text-foreground hover:text-[var(--clr-accent)] hover:underline transition-colors ml-1"
@@ -27,7 +27,7 @@ export default function Footer() {
               Aman Rahangdale
             </a>
             <a 
-              href="http://www.linkedin.com/in/aman-rahangdale-58114929b" 
+              href="https://www.linkedin.com/in/amanrahangdale0/"
               target="_blank" 
               rel="noopener noreferrer"
               className="ml-2 flex items-center justify-center text-[#0A66C2] hover:opacity-80 transition-opacity"

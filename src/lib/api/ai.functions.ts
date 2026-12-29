@@ -19,7 +19,7 @@ export const callClaudeServer = createServerFn({ method: "POST" })
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${openRouterKey}`,
-          "HTTP-Referer": "https://pluto.ai",
+          "HTTP-Referer": "https://pluto-ai-resume-builder.vercel.app",
           "X-Title": "Pluto.ai",
         },
         body: JSON.stringify({

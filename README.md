@@ -44,4 +44,4 @@ npm run build
 
 ---
 
-*Made with ♥ by [Aman Rahangdale](http://www.linkedin.com/in/aman-rahangdale-58114929b)*
+*Made with ♥ by [Aman Rahangdale](https://www.linkedin.com/in/amanrahangdale0/)*

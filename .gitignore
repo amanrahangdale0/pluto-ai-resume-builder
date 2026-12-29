@@ -41,3 +41,6 @@ dist-ssr
 
 # Lovable
 .lovable
+
+# Vercel local configuration and build output
+.vercel/
