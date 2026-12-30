@@ -5,7 +5,7 @@
 export default function BoldTemplate({ data }) {
   const {
     name, title, email, phone, location, linkedin, portfolio,
-    summary, experience = [], education = [], skills = [], languages = [],
+    summary, experience = [], education = [], skills = [], languages = [], certifications,
   } = data;
 
   const contacts = [email, phone, location, linkedin, portfolio].filter(Boolean);
@@ -77,6 +77,11 @@ export default function BoldTemplate({ data }) {
           {languages.length > 0 && (
             <Section heading="Languages" color="#ff6b8a">
               <p className="text-sm text-[#444]">{languages.join(", ")}</p>
+            </Section>
+          )}
+          {certifications && (
+            <Section heading="Certifications" color="#7c6fff">
+              <p className="whitespace-pre-line text-sm text-[#444]">{certifications}</p>
             </Section>
           )}
         </aside>

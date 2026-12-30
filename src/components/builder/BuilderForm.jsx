@@ -43,7 +43,7 @@ export default function BuilderForm({ b }) {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setStep(Math.max(0, step - 1))}
             disabled={step === 0}
@@ -61,14 +61,25 @@ export default function BuilderForm({ b }) {
               Next <ArrowRight size={16} />
             </motion.button>
           ) : (
-            <motion.button
-              whileTap={{ scale: 0.97 }}
-              disabled={!b.formComplete || b.status === "loading"}
-              onClick={b.generate}
-              className="glow-ring flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--clr-accent)] to-[var(--clr-accent-2)] px-7 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
-            >
-              <Sparkles size={16} /> {b.status === "loading" ? "Generating…" : "Generate Resume"}
-            </motion.button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={!b.formComplete || b.status === "loading"}
+                onClick={b.previewWithoutAi}
+                className="rounded-full border border-[var(--clr-border)] px-5 py-2.5 text-sm font-semibold text-[var(--clr-text)] hover:border-[var(--clr-accent)] disabled:opacity-50"
+              >
+                Preview without AI
+              </button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                disabled={!b.formComplete || b.status === "loading"}
+                onClick={b.generate}
+                className="glow-ring flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--clr-accent)] to-[var(--clr-accent-2)] px-7 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                <Sparkles size={16} /> {b.status === "loading" ? "Generating…" : "Enhance with AI"}
+              </motion.button>
+            </div>
           )}
         </div>
       </div>
@@ -128,7 +139,7 @@ function StepExperience({ b }) {
               Currently working here
             </label>
             <div className="mt-3">
-              <FloatingInput label="Description (AI will enhance this)" textarea rows={2} value={e.description} onChange={(v) => b.updateExperience(i, { description: v })} />
+              <FloatingInput label="Description" textarea rows={2} value={e.description} onChange={(v) => b.updateExperience(i, { description: v })} />
             </div>
           </motion.div>
         ))}

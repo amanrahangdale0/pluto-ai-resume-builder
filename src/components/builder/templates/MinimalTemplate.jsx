@@ -5,7 +5,7 @@
 export default function MinimalTemplate({ data }) {
   const {
     name, title, email, phone, location, linkedin, portfolio,
-    summary, experience = [], education = [], skills = [], languages = [],
+    summary, experience = [], education = [], skills = [], languages = [], certifications,
   } = data;
 
   const contacts = [email, phone, location, linkedin, portfolio].filter(Boolean);
@@ -61,6 +61,11 @@ export default function MinimalTemplate({ data }) {
       {languages.length > 0 && (
         <Section heading="Languages">
           <p className="text-sm text-[#444]">{languages.join("  ·  ")}</p>
+        </Section>
+      )}
+      {certifications && (
+        <Section heading="Certifications">
+          <p className="whitespace-pre-line text-sm text-[#444]">{certifications}</p>
         </Section>
       )}
     </div>

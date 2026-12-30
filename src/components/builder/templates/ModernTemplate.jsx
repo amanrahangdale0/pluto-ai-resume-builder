@@ -5,7 +5,7 @@
 export default function ModernTemplate({ data }) {
   const {
     name, title, email, phone, location, linkedin, portfolio,
-    summary, experience = [], education = [], skills = [], languages = [],
+    summary, experience = [], education = [], skills = [], languages = [], certifications,
   } = data;
 
   return (
@@ -73,6 +73,11 @@ export default function ModernTemplate({ data }) {
                 <p className="text-xs text-[#666]">{ed.institution} · {ed.year}{ed.grade ? ` · ${ed.grade}` : ""}</p>
               </div>
             ))}
+          </Section>
+        )}
+        {certifications && (
+          <Section heading="Certifications">
+            <p className="whitespace-pre-line text-sm text-[#444]">{certifications}</p>
           </Section>
         )}
       </main>

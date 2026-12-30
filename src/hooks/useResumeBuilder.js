@@ -57,24 +57,29 @@ export function useResumeBuilder() {
     }
   }, [personal, experience, education, skills, languages, certifications]);
 
+  const previewWithoutAi = useCallback(() => {
+    setGenerated(null);
+    setError("");
+    setStatus("done");
+  }, []);
+
   /** Merge raw form data with AI output into the shape templates expect. */
   const resume = useMemo(() => {
     const expDuration = (e) =>
       [e.startDate, e.current ? "Present" : e.endDate].filter(Boolean).join(" – ");
 
     const aiExp = generated?.enhancedExperience || [];
-    const mergedExperience = experience.map((e, i) => ({
-      jobTitle: e.jobTitle,
-      company: e.company,
-      location: e.location,
-      duration: aiExp[i]?.duration || expDuration(e),
-      bullets:
-        aiExp[i]?.bullets && aiExp[i].bullets.length
+    const mergedExperience = experience
+      .map((e, i) => ({
+        jobTitle: e.jobTitle.trim(),
+        company: e.company.trim(),
+        location: e.location.trim(),
+        duration: aiExp[i]?.duration || expDuration(e),
+        bullets: aiExp[i]?.bullets?.length
           ? aiExp[i].bullets
-          : e.description
-            ? [e.description]
-            : [],
-    }));
+          : e.description.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+      }))
+      .filter((e) => e.jobTitle || e.company || e.location || e.duration || e.bullets.length);
 
     const allSkills = Array.from(new Set([...skills, ...(generated?.suggestedSkills || [])]));
 
@@ -88,11 +93,12 @@ export function useResumeBuilder() {
       portfolio: personal.portfolio,
       summary: generated?.enhancedSummary || personal.bio,
       experience: mergedExperience,
-      education,
+      education: education.filter((entry) => Object.values(entry).some((value) => value.trim())),
       skills: allSkills,
       languages,
+      certifications: certifications.trim(),
     };
-  }, [personal, experience, education, skills, languages, generated]);
+  }, [personal, experience, education, skills, languages, certifications, generated]);
 
   const reset = useCallback(() => {
     setStatus("idle");
@@ -109,7 +115,7 @@ export function useResumeBuilder() {
     languages, setLanguages,
     certifications, setCertifications,
     template, setTemplate,
-    status, generated, error, generate, reset,
+    status, generated, error, generate, previewWithoutAi, reset,
     formComplete, resume,
   };
 }

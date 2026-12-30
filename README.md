@@ -1,6 +1,6 @@
 # Pluto.ai — AI Resume Analyzer & Builder
 
-> Pluto.ai analyzes a résumé and explains its feedback section by section. The builder lets you edit and export a résumé from the same workspace.
+> Pluto.ai analyzes a résumé and explains its feedback section by section. Use **Preview without AI** to build and export a résumé with the details you enter, even without an OpenRouter key.
 
 Pluto.ai is a comprehensive platform for optimizing your career profile. Analyze your existing resume with AI and build professional, ATS-ready resumes in minutes.
 
