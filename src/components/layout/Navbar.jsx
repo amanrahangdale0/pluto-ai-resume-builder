@@ -5,7 +5,6 @@ import TabSwitcher from "../shared/TabSwitcher";
 /** @param {{tab:string, onTab:(id:string)=>void}} props */
 export default function Navbar({ tab, onTab }) {
   const [scrolled, setScrolled] = useState(false);
-  const [logoError, setLogoError] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
@@ -26,16 +25,10 @@ export default function Navbar({ tab, onTab }) {
       }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
-        {logoError ? (
-          <span className="font-head text-2xl font-extrabold tracking-tight text-gradient">Pluto.ai</span>
-        ) : (
-          <img 
-            src="/resumePluto.svg" 
-            alt="Pluto.ai" 
-            className="h-8 object-contain" 
-            onError={() => setLogoError(true)} 
-          />
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          <img src="/brand.png" width={32} height={32} alt="" className="rounded-lg" />
+          <span className="font-head text-lg font-extrabold tracking-tight text-gradient sm:text-2xl">Pluto.ai</span>
+        </div>
         <TabSwitcher
           tabs={[
             { id: "analyze", label: "Analyze Resume" },

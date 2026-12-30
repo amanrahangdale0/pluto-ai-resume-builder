@@ -1,5 +1,9 @@
 # Pluto.ai — AI Resume Analyzer & Builder
 
+<img src="public/brand.png" width="52" height="52" alt="">
+
+[Live demo](https://pluto-ai-resume-builder.vercel.app) · [Portfolio entry](https://amanrahangdale.vercel.app/pluto/)
+
 > Pluto.ai analyzes a résumé and explains its feedback section by section. Use **Preview without AI** to build and export a résumé with the details you enter, even without an OpenRouter key.
 
 Pluto.ai is a comprehensive platform for optimizing your career profile. Analyze your existing resume with AI and build professional, ATS-ready resumes in minutes.
@@ -45,3 +49,8 @@ npm run build
 ---
 
 *Made with ♥ by [Aman Rahangdale](https://www.linkedin.com/in/amanrahangdale0/)*
+
+
+## Rights
+
+This repository is available for portfolio review. See [NOTICE](NOTICE) for attribution and rights.
