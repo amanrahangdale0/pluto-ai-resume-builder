@@ -73,7 +73,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pluto.ai" },
+      { title: "Pluto.ai — Résumé Builder & Analyzer" },
       { name: "author", content: "Aman Rahangdale" },
       { property: "og:site_name", content: "Pluto.ai" },
       { name: "description", content: "A résumé workspace with templates, a browser-based preview and PDF export. AI analysis and enhancement require a configured service." },

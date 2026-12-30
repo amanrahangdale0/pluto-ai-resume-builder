@@ -27,7 +27,7 @@ export default function Navbar({ tab, onTab }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
         <div className="flex shrink-0 items-center gap-2">
           <img src="/brand.png" width={32} height={32} alt="" className="rounded-lg" />
-          <span className="font-head text-lg font-extrabold tracking-tight text-gradient sm:text-2xl">Pluto.ai</span>
+          <span className="sr-only font-head text-2xl font-extrabold tracking-tight text-gradient sm:not-sr-only">Pluto.ai</span>
         </div>
         <TabSwitcher
           tabs={[

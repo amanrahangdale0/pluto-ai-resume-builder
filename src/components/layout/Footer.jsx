@@ -4,11 +4,10 @@ export default function Footer() {
     <footer className="border-t border-[var(--clr-border)] bg-[var(--clr-background)] py-10">
       <div className="mx-auto max-w-6xl px-4 flex flex-col items-center">
         <div className="flex flex-col items-center mb-6">
-          <img src="/resumePluto.svg" alt="Pluto.ai" className="h-10 object-contain mb-3" onError={(e) => {
-            e.currentTarget.style.display = 'none';
-            e.currentTarget.nextElementSibling.style.display = 'inline';
-          }} />
-          <span style={{ display: 'none' }} className="font-head text-2xl font-extrabold tracking-tight text-gradient mb-3">Pluto.ai</span>
+          <div className="mb-3 flex items-center gap-2">
+            <img src="/brand.png" width={40} height={40} alt="" className="rounded-lg" />
+            <span className="font-head text-2xl font-extrabold tracking-tight text-gradient">Pluto.ai</span>
+          </div>
           <p className="text-[var(--clr-muted)] text-sm">AI-powered resume analysis & builder.</p>
         </div>
         
